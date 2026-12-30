@@ -1,0 +1,18 @@
+:root{--c1:#d9567f;--c2:#f8c8d8;--bg:#fff5f8}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,sans-serif;background:linear-gradient(170deg,var(--bg),#fff 45%,var(--c2));background-attachment:fixed;color:#5a2a3c;line-height:1.8;min-height:100vh}
+h1,h2,h3{font-family:'Aref Ruqaa',serif;color:var(--c1);margin:.3em 0}h1{font-size:2.6rem}
+main{max-width:760px;margin:auto;padding:16px 16px 90px}img{max-width:100%}
+button,.btn{font:inherit;border:0;border-radius:99px;padding:10px 20px;background:var(--c1);color:#fff;cursor:pointer;text-decoration:none}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 8px 24px #d9567f22;margin:12px 0}
+.center{text-align:center}.welcome{min-height:85vh;display:grid;place-content:center}
+.arch{width:min(78vw,320px);aspect-ratio:3/4;margin:auto;border-radius:999px 999px 24px 24px;background:var(--c2) center/cover;display:grid;place-items:center;font-size:4rem;border:8px solid #fff}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-around;background:#fffd;padding:8px;z-index:2}nav button{background:none;color:var(--c1);padding:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0;cursor:pointer}.grid img,.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--c2);display:grid;place-items:center;font-size:2rem}
+.env{border-top:28px solid var(--c2);cursor:pointer}
+.time{border-inline-start:2px dashed var(--c1);padding-inline-start:16px}
+.fade{animation:f .7s ease}@keyframes f{from{opacity:0;transform:translateY(12px)}}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:up 7s linear forwards;z-index:5}@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.gift{font-size:7rem;background:none;animation:w 1.8s ease-in-out infinite}@keyframes w{50%{transform:rotate(8deg) scale(1.06)}}
+dialog{border:0;border-radius:24px;width:min(92vw,560px);background:#fffafc;color:inherit;white-space:pre-wrap}dialog::backdrop{background:#5a2a3caa}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid var(--c2);border-radius:12px;margin:4px 0 10px}input[type=checkbox]{width:auto}input[type=color]{height:46px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

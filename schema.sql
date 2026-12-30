@@ -1,0 +1,14 @@
+create table admins(user_id uuid primary key references auth.users on delete cascade);
+create table settings(id text primary key check(id in('draft','live')), data jsonb not null default '{}');
+create table items(id uuid primary key default gen_random_uuid(), type text not null check(type in('photo','letter','memory')), kind text, title text not null, body text, date date not null, image text, visible boolean not null default true);
+insert into settings(id) values('draft'),('live');
+create function is_admin() returns boolean language sql security definer set search_path=public as $$ select exists(select 1 from admins where user_id=auth.uid()) $$;
+alter table admins enable row level security;
+alter table settings enable row level security;
+alter table items enable row level security;
+create policy r on settings for select using(id='live' or is_admin());
+create policy w on settings for all using(is_admin()) with check(is_admin());
+create policy r on items for select using(visible or is_admin());
+create policy w on items for all using(is_admin()) with check(is_admin());
+insert into storage.buckets(id,name,public) values('media','media',true);
+create policy media_admin on storage.objects for all to authenticated using(bucket_id='media' and is_admin()) with check(bucket_id='media' and is_admin());
